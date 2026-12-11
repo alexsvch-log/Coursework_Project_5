@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from habits.validators import validate_habit_data
 
 
 class Habit(models.Model):
@@ -49,10 +50,14 @@ class Habit(models.Model):
         verbose_name="Признак публичности",
     )
 
+    def clean(self):
+        super().clean()
+        validate_habit_data(self, is_drf=False)
+
     class Meta:
         verbose_name = "Привычка"
         verbose_name_plural = "Привычки"
         ordering = ("id",)
 
     def __str__(self):
-        return f"Я буду {self.action} в {self.time} в {self.place}"
+        return f"Я буду {self.action} в {self.time} (место: {self.place})"
