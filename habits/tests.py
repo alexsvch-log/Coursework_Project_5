@@ -8,12 +8,8 @@ from users.models import User
 
 class HabitTestCase(APITestCase):
     def setUp(self):
-        self.user = User.objects.create_user(
-            email="owner@example.com", password="StrongPassword123"
-        )
-        self.other_user = User.objects.create_user(
-            email="other@example.com", password="StrongPassword123"
-        )
+        self.user = User.objects.create_user(email="owner@example.com", password="StrongPassword123")
+        self.other_user = User.objects.create_user(email="other@example.com", password="StrongPassword123")
         self.client.force_authenticate(user=self.user)
 
         self.list_create_url = reverse("habits:habit_list_create")
@@ -74,15 +70,11 @@ class HabitTestCase(APITestCase):
         self.assertEqual(res1.status_code, status.HTTP_400_BAD_REQUEST)
 
         # 2. Время выполнения больше 120 секунд
-        res2 = self.client.post(
-            self.list_create_url, {**base, "duration": 121}
-        )
+        res2 = self.client.post(self.list_create_url, {**base, "duration": 121})
         self.assertEqual(res2.status_code, status.HTTP_400_BAD_REQUEST)
 
         # 3. В связанные привычки добавлена не приятная привычка
-        res3 = self.client.post(
-            self.list_create_url, {**base, "related_habit": self.habit.id}
-        )
+        res3 = self.client.post(self.list_create_url, {**base, "related_habit": self.habit.id})
         self.assertEqual(res3.status_code, status.HTTP_400_BAD_REQUEST)
 
         # 4. У приятной привычки указано вознаграждение
@@ -93,9 +85,7 @@ class HabitTestCase(APITestCase):
         self.assertEqual(res4.status_code, status.HTTP_400_BAD_REQUEST)
 
         # 5. Периодичность больше 7 дней или меньше 1
-        res5 = self.client.post(
-            self.list_create_url, {**base, "periodicity": 8}
-        )
+        res5 = self.client.post(self.list_create_url, {**base, "periodicity": 8})
         self.assertEqual(res5.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_habit_retrieve_update_delete_owner(self):
