@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.core.exceptions import ValidationError
 from habits.validators import validate_habit_data
 
 
@@ -52,7 +53,10 @@ class Habit(models.Model):
 
     def clean(self):
         super().clean()
-        validate_habit_data(self, is_drf=False)
+        try:
+            validate_habit_data(self)
+        except ValueError as e:
+            raise ValidationError(str(e))
 
     class Meta:
         verbose_name = "Привычка"

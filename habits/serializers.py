@@ -21,5 +21,8 @@ class HabitSerializer(serializers.ModelSerializer):
                 "periodicity": self.instance.periodicity,
             }
         data.update(attrs)
-        validate_habit_data(data, is_drf=True)
+        try:
+            validate_habit_data(data)
+        except ValueError as e:
+            raise serializers.ValidationError(str(e))
         return attrs
